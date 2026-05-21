@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Support Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="stats-bar">
+        <div class="stat-item"><span>Rozwiązane:</span> <span id="stat-solved">0</span></div>
+        <div class="stat-item"><span>Poziom:</span> <span id="stat-level">1</span></div>
+        <div class="stat-item"><span>Skuteczność:</span> <span id="stat-efficiency">100%</span></div>
+        <div class="stat-item"><span>Średni czas:</span> <span id="stat-time">0m 00s</span></div>
+    </header>
+
+    <main class="main-container">
+        <!-- Widok 1: Dashboard (Lista ticketów + Podgląd) -->
+        <div id="ticket-dashboard" class="dashboard-view">
+            <div class="ticket-list-panel">
+                <h2>Nowe zgłoszenia</h2>
+                <ul id="ticket-list">
+                    <!-- Tickety będą generowane tutaj -->
+                </ul>
+            </div>
+
+            <div class="ticket-preview-panel">
+                <div id="ticket-preview-placeholder" class="placeholder">
+                    Wybierz zgłoszenie z listy, aby zobaczyć szczegóły.
+                </div>
+                <div id="ticket-preview-content" style="display: none;">
+                    <div id="preview-details">
+                        <!-- Szczegóły wybranego ticketu -->
+                    </div>
+                    <div class="preview-actions">
+                        <button id="accept-ticket-btn" class="action-btn success">Akceptuj</button>
+                        <button id="reject-ticket-btn" class="action-btn error">Odrzuć</button>
+                        <button id="forward-ticket-btn" class="action-btn warning">Przekaż</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Widok 2: Praca nad ticketem (Szczegóły + Narzędzia) -->
+        <div id="workspace-view" class="workspace-view" style="display: none;">
+            <div class="ticket-details-panel">
+                <h2>Aktywne zgłoszenie</h2>
+                <div id="workspace-ticket-details">
+                    <!-- Skrócone info o tickecie -->
+                </div>
+                <button id="back-to-list-btn" class="action-btn">Powrót do listy</button>
+            </div>
+
+            <div class="tools-panel-container">
+                <div class="tools-panel">
+                    <h3>Narzędzia</h3>
+                    <div id="tools-container">
+                        <button class="tool-btn" data-tool="user-management">USER MANAGEMENT</button>
+                        <button class="tool-btn" data-tool="remote-service">REMOTE SERVICE</button>
+                        <button class="tool-btn" data-tool="server-room">SERVER ROOM</button>
+                        <button class="tool-btn" data-tool="network-diagnostics">NETWORK DIAGNOSTICS</button>
+                        <button class="tool-btn" data-tool="documentation">DOCUMENTATION</button>
+                        <button class="tool-btn" data-tool="terminal">TERMINAL</button>
+                    </div>
+                </div>
+                <div id="workspace" class="workspace">
+                    <p class="placeholder">Wybierz narzędzie, aby rozpocząć pracę.</p>
+                    <!-- Tutaj będą ładowane interfejsy narzędzi -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="problems.js"></script>
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
